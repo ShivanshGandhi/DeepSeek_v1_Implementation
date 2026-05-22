@@ -111,16 +111,17 @@ class TransformerBlock(nn.Module):
 class DeepSeek(nn.Module):
     def __init__(self, config: DeepSeekConfig):
         super().__init__()
-        self.hidden_dim = config.hidden_dim
-        self.max_seq_len = config.max_seq_len
-        self.n_heads = config.n_heads
-        self.embedding = nn.Embedding(config.vocab_size, config.hidden_dim)
+        self.config = config
+        self.hidden_dim = self.config.hidden_dim
+        self.max_seq_len = self.config.max_seq_len
+        self.n_heads = self.config.n_heads
+        self.embedding = nn.Embedding(self.config.vocab_size, self.hidden_dim)
         self.transformer_blocks = nn.ModuleList([
-            TransformerBlock(config)
-            for _ in range(config.n_layers)
+            TransformerBlock(self.config)
+            for _ in range(self.config.n_layers)
         ])
-        self.ln = RMSNorm(config)
-        self.head = nn.Linear(config.hidden_dim, config.vocab_size)
+        self.ln = RMSNorm(self.config)
+        self.head = nn.Linear(self.hidden_dim, self.config.vocab_size)
         self.head.weight = self.embedding.weight
 
     def forward(self, x):
