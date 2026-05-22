@@ -1,0 +1,14 @@
+\venv
+\__pycache__
+
+train.bin
+val.bin
+test.bin
+train_small.bin
+
+deepseek.ipynb
+
+deepseekv1.pdf
+deepseekv2.pdf
+deepseekv3.pdf
+deepseek_mHC.pdf
